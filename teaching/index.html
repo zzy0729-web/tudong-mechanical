@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>图懂机械 · 蝶阀 ZPT20 互动识图课件</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="app.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo-dot"></span>
+    <div>
+      <h1>图懂机械 <small>蝶阀 ZPT20 · 图纸—模型联动识图</small></h1>
+      <p class="ai-badge">AI 辅助生成且已审核的讲解 · 学生端免登录免注册</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="btn-prepare" class="btn ghost" type="button">教师备课 / 导入课件</button>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- 左：图纸 -->
+  <section class="panel panel-drawing" data-panel="drawing">
+    <div class="panel-head">
+      <h2>二维装配图（点序号联动模型）</h2>
+      <div class="drawing-tools">
+        <button class="btn mini" id="img-zoom-in" type="button">放大</button>
+        <button class="btn mini" id="img-zoom-out" type="button">缩小</button>
+        <button class="btn mini" id="img-zoom-fit" type="button">适应</button>
+      </div>
+    </div>
+    <div class="drawing-scroll" id="drawing-scroll">
+      <div class="drawing-stage" id="drawing-stage">
+        <img id="drawing-img" src="assets/butterfly_valve_drawing.jpg" alt="蝶阀 ZPT20 装配图" draggable="false" />
+        <svg id="hotspot-svg" viewBox="0 0 1764 1280" preserveAspectRatio="xMidYMid meet" aria-label="图纸编号热点层"></svg>
+      </div>
+    </div>
+    <div class="partlist-wrap">
+      <div class="partlist-title">明细栏零件（13 项，点击联动）</div>
+      <ul class="partlist" id="part-list"></ul>
+    </div>
+  </section>
+
+  <!-- 中：三维模型 -->
+  <section class="panel panel-model" data-panel="model">
+    <div class="panel-head">
+      <h2>三维模型</h2>
+      <div class="model-tools">
+        <button class="btn mini" id="btn-fit" type="button">适应画面</button>
+        <button class="btn mini" id="btn-showall" type="button">全部显示</button>
+        <button class="btn mini" id="btn-section" type="button" aria-pressed="false">空间剖切（示意）</button>
+        <button class="btn mini warn" id="btn-reset" type="button">复位</button>
+      </div>
+    </div>
+    <div class="viewer-frame">
+      <iframe id="viewer-frame" title="蝶阀三维模型查看器" src="viewer/butterfly-viewer.html" loading="eager"></iframe>
+      <div class="viewer-status" id="viewer-status">查看器加载中…</div>
+    </div>
+    <div class="explode-bar">
+      <label for="explode-range">爆炸展开（小幅，0–35）</label>
+      <input type="range" id="explode-range" min="0" max="35" step="1" value="0" disabled />
+      <span id="explode-value">0</span>
+    </div>
+    <p class="viewer-tip">操作提示：单指/左键拖动旋转，双指/滚轮缩放；编号联动由上方按钮与图纸热点触发。查看器含 ZWSOFT 版权标识。</p>
+  </section>
+
+  <!-- 右：讲解与练习 -->
+  <section class="panel panel-lesson" data-panel="lesson">
+    <div class="panel-head"><h2>互动讲解与识图练习</h2></div>
+    <div class="lesson-selector">
+      <label for="lesson-select">当前课件</label>
+      <select id="lesson-select"></select>
+    </div>
+
+    <div class="lesson-goal" id="lesson-goal"></div>
+
+    <ol class="step-list" id="step-list"></ol>
+    <div class="step-nav">
+      <button class="btn" id="step-prev" type="button">上一步</button>
+      <span id="step-indicator">– / –</span>
+      <button class="btn primary" id="step-next" type="button">下一步</button>
+    </div>
+
+    <div class="sources-box">
+      <div class="sources-title">本步依据（可追溯）</div>
+      <div class="sources" id="step-sources"></div>
+    </div>
+    <div class="uncertain-box" id="uncertain-box" hidden>
+      <div class="uncertain-title">未核实 / 待核对事项</div>
+      <ul id="uncertain-list"></ul>
+    </div>
+
+    <div class="quiz-box">
+      <div class="quiz-title">识图题（共 <span id="quiz-count">0</span> 题）</div>
+      <div id="quiz-list"></div>
+    </div>
+  </section>
+</main>
+
+<!-- 手机底部 Tab -->
+<nav class="mobile-tabs" aria-label="移动端切换">
+  <button class="tab active" data-tab="drawing" type="button">图纸</button>
+  <button class="tab" data-tab="model" type="button">模型</button>
+  <button class="tab" data-tab="lesson" type="button">讲解</button>
+</nav>
+
+<!-- 教师备课面板 -->
+<div class="modal-mask" id="prepare-mask" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-label="教师备课">
+    <div class="modal-head">
+      <h3>教师备课 · 导入豆包生成的课件 JSON</h3>
+      <button class="btn mini" id="prepare-close" type="button">关闭</button>
+    </div>
+    <p class="modal-hint">把豆包按备课提示词输出的 JSON 粘贴到下方，系统用内置手写规则（字段、类型、长度、枚举、重复 id、零件编号、来源、动作与答案，规则与 data/lesson.schema.json 对齐，非在浏览器运行 JSON Schema 引擎）逐项校验；输入一旦变更即作废上次结果，草稿需重新校验并审核通过后才能加入课件列表。所有文本按纯文本渲染，不执行脚本。</p>
+    <textarea id="prepare-input" spellcheck="false" placeholder='{"schemaVersion":"1.0","caseId":"butterfly-zpt20", ...}'></textarea>
+    <div class="modal-actions">
+      <button class="btn" id="prepare-validate" type="button">校验并预览</button>
+      <button class="btn primary" id="prepare-approve" type="button" disabled>审核通过并加入</button>
+      <button class="btn ghost" id="prepare-sample" type="button">填入一份错误样例</button>
+    </div>
+    <div class="validate-result" id="validate-result" aria-live="polite"></div>
+    <div class="prepare-preview" id="prepare-preview" hidden></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <span>三维查看器：ZWSOFT 导出（保留标识） · 模型与查看器来自公开仓库 model-view；图纸：合肥工业大学蝶阀装配图。</span>
+  <span>新增教学热点、联动、校验与课件为本作品原创增量；详见 README 与 data/ai-generation-log.md。</span>
+</footer>
+
+<!-- 离线兜底数据（file:// 双击打开时使用；HTTP 下优先 fetch 同源 JSON，源文件以 data/*.json 为准） -->
+<script src="data/embedded-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

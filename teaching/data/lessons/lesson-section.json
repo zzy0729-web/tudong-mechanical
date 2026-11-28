@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0",
+  "caseId": "butterfly-zpt20",
+  "goal": "借助空间剖切（示意）观察蝶阀内部结构",
+  "reviewStatus": "approved",
+  "aiGenerated": {
+    "generator": "豆包（Doubao）机械制图备课助手",
+    "generatedAt": "2026-11-24",
+    "promptRef": "data/ai-generation-log.md#提示词",
+    "reviewNote": "参赛成员软件内审核重点：全文把网页裁切明确称为“空间剖切示意”，未称作已校准的 A—A 剖视，避免夸大；动作仅使用白名单指令。approved 仅代表软件内审核状态，不等同真实教师审核，截至 2026-11-24 尚未取得教师反馈。"
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "text": "高亮 1 号阀体，先从外部认识壳体的包络形状，理解为什么需要剖切才能看清内部。",
+      "sourceIds": ["drawing-bom-01", "model-part-01"],
+      "action": {"type": "highlight", "partId": "part_01"}
+    },
+    {
+      "id": "s2",
+      "text": "恢复全部显示后，点击模型区的“空间剖切（示意）”按钮观察内腔与阀杆、阀门的位置；该切面未与图纸校准。",
+      "sourceIds": ["model-section-demo", "drawing-view-aa"],
+      "action": {"type": "showAll"}
+    },
+    {
+      "id": "s3",
+      "text": "复位回到等轴测整体视图，并对照图纸 A—A 剖视图：网页切面只用于观察，不能替代图纸上经过投影规范的剖视图。",
+      "sourceIds": ["drawing-view-aa", "model-section-demo"],
+      "action": {"type": "view", "view": "Isometric"}
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "关于网页里的“空间剖切”，哪种说法是正确的？",
+      "options": [
+        "它是未与图纸校准的示意，不能等同于 A—A 剖视图",
+        "它就是图纸上标准的 A—A 剖视图",
+        "可以直接用它读出零件的精确尺寸"
+      ],
+      "answerIndex": 0,
+      "sourceIds": ["model-section-demo", "drawing-view-aa"],
+      "explanation": "查看器切面可实际切开模型便于观察，但方向位置未经校准，也未做精度验证，只能作为示意。"
+    }
+  ],
+  "uncertainties": [
+    "空间剖切的 x2 位置仅为测试值，未对齐 A—A 或 B—B；测量功能未通过精度验证，本课件不提供尺寸读数。"
+  ]
+}

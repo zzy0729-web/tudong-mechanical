@@ -1,0 +1,31 @@
+{
+  "tries": [
+    {
+      "i": 0,
+      "dx": 0,
+      "dy": 0,
+      "panel": "drawing",
+      "active": [
+        "part_01"
+      ],
+      "picks": [
+        [
+          "55,309"
+        ]
+      ]
+    }
+  ],
+  "success": true,
+  "hit_part": [
+    "part_01"
+  ],
+  "raw_picks": [
+    [
+      "55,309"
+    ]
+  ],
+  "after_pick_lesson_panel": "model",
+  "after_pick_step_indicator": "2 / 3",
+  "after_pick_status": "第 2 步已完成 · 1 个实例",
+  "pageerrors": []
+}

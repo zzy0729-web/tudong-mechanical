@@ -1,0 +1,82 @@
+{
+  "console_errors": [],
+  "http_errors": [],
+  "desktop": {
+    "hotspots": 18,
+    "partlist": 13,
+    "steps_default": 3,
+    "quiz_default": 2,
+    "status": "第 1 步已完成 · 1 个实例",
+    "mobile_tabs_hidden": true,
+    "viewer_parts": 16,
+    "core_hotspot": {
+      "part_01": {
+        "active": 2,
+        "picked": [
+          "55,309"
+        ]
+      },
+      "part_02": {
+        "active": 2,
+        "picked": [
+          "55,261"
+        ]
+      },
+      "part_03": {
+        "active": 2,
+        "picked": [
+          "55,237"
+        ]
+      },
+      "part_10": {
+        "active": 2,
+        "picked": [
+          "55,302"
+        ]
+      },
+      "part_13": {
+        "active": 2,
+        "picked": [
+          "55,267"
+        ]
+      }
+    },
+    "isolate_gear_visible_parts": 1,
+    "isolate_switch_active": 1,
+    "back_to_highlight_hidden_flag": null,
+    "section_on_openClip": true,
+    "section_off_openClip": false,
+    "explode_no_error": true,
+    "after_reset": {
+      "pick": 0,
+      "clip": false,
+      "vis": 16
+    },
+    "validator": {
+      "bad_json_shape": false,
+      "bad_case": false,
+      "unknown_part": false,
+      "unknown_action": false,
+      "no_source": false,
+      "good": true
+    },
+    "broken_json_rejected": true
+  },
+  "mobile": {
+    "mobile_tabs_visible": true,
+    "status": "第 1 步已完成 · 1 个实例",
+    "default_panel": "model",
+    "renderer_buffer": {
+      "w": 372,
+      "h": 517,
+      "host": 372
+    },
+    "drawing_tab_panel": "drawing",
+    "after_hotspot_panel": "model",
+    "after_hotspot_pick": [
+      "55,237"
+    ],
+    "hotspot_touch_targets": 18,
+    "lesson_tab_reachable": 1
+  }
+}

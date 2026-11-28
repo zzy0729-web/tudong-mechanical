@@ -1,0 +1,54 @@
+{
+  "task": "在三维中定位并高亮“齿轮”（图纸 10 号，模型路径 55,302）",
+  "rounds": 5,
+  "disclaimer": "自动化脚本交互计时，不含真人目视搜寻时间，非真人用户研究，不代表学习效果提升。",
+  "machine_timing_note": "两端机器响应均在百毫秒内、人感近即时。原查看器为本地 DOM 选中回读（中位 12.4ms）；新教学页需经教学外壳与查看器 iframe 之间 postMessage 桥接往返后回读 _pickList（中位 66.2ms），纯机器响应不占优。本作品的改进点是交互步骤由 2~3 次降为 1 次、并以图纸中文序号直达，免去对模型树英文/别名命名的辨认；真人在 16 个节点中的目视搜寻时间无法自动化测量，未做真人实验，故不量化学习效率。",
+  "original_viewer": {
+    "click_steps_when_panel_open": 2,
+    "click_steps_first_visit": 3,
+    "sidebar_note": "组件树侧栏默认滑出隐藏（.slider.hide，x=-400），首次访问需先点击侧栏开关 .sliderTgl（1 次），故完整首访为 3 次点击；侧栏已打开时为 2 次。",
+    "step_detail": [
+      "（侧栏收起时）点击左上角侧栏开关打开组件树面板",
+      "点击根节点“蝴蝶阀”展开箭头展开组件树（初始 16 个叶子折叠隐藏）",
+      "在展开后的 16 个模型树名中目视辨认并点击“齿轮”（含英文标准件名，齿杆在模型中显示为别名“齿条”）"
+    ],
+    "leaf_count": 16,
+    "selection_signal": "组件树叶子 li 出现内联选中样式 background-color: rgba(255,255,255,0.5)（真实DOM回读，无固定等待）",
+    "observed_selection_style": [
+      "background-color: rgba(255, 255, 255, 0.5)",
+      "background-color: rgba(255, 255, 255, 0.5)",
+      "background-color: rgba(255, 255, 255, 0.5)",
+      "background-color: rgba(255, 255, 255, 0.5)",
+      "background-color: rgba(255, 255, 255, 0.5)"
+    ],
+    "samples_ms": [
+      16.0,
+      12.6,
+      11.6,
+      12.2,
+      12.4
+    ],
+    "median_ms": 12.4,
+    "mean_ms": 13.0,
+    "min_ms": 11.6,
+    "max_ms": 16.0
+  },
+  "teaching_page": {
+    "click_steps": 1,
+    "step_detail": [
+      "直接点击图纸 10 号热点或明细栏“齿轮”，即高亮模型对应零件（多实例时全部联动），无需了解模型树命名"
+    ],
+    "samples_ms": [
+      67.0,
+      63.7,
+      66.2,
+      68.9,
+      60.7
+    ],
+    "median_ms": 66.2,
+    "mean_ms": 65.3,
+    "min_ms": 60.7,
+    "max_ms": 68.9
+  },
+  "console_errors": []
+}

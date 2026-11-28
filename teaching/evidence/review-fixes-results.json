@@ -1,0 +1,101 @@
+{
+  "console_errors": [
+    "CONSOLE:[teaching-bridge] teaching-command reset Error: mock fault\n    at v.setStandView (eval at evaluate (:370:30), <anonymous>:1:141)\n    at resetAll (http://127.0.0.1:64356/viewer/teaching-bridge.js:149:7)\n    at runCommand (http://127.0.0.1:64356/viewer/teaching-bridge.js:191:9)\n    at onMessage (http://127.0.0.1:64356/viewer/teaching-bridge.js:242:19)"
+  ],
+  "http_errors": [],
+  "fix1_prepare": {
+    "valid_approve_enabled": true,
+    "preview_has_action": 5,
+    "preview_shows_answer": 2,
+    "preview_shows_explain": 2,
+    "valid_to_broken_disabled": true,
+    "changed_without_revalidate_disabled": true,
+    "invalid_field_disabled": true,
+    "invalid_rejected_msg": true,
+    "downloaded_file": "lesson-custom-1795510131484.json",
+    "options_after_approve": 1,
+    "mask_closed": true,
+    "approve_reset_after": true
+  },
+  "fix2_multi": {
+    "hi_rivet_pickLen": 2,
+    "hi_rivet_paths": [
+      "55,209",
+      "55,278"
+    ],
+    "hi_rivet_pickScene": 2,
+    "hi_screw_pickLen": 3,
+    "hi_screw_paths": [
+      "55,219",
+      "55,230",
+      "55,247"
+    ],
+    "iso_rivet_visible_parts": 2,
+    "iso_screw_visible_parts": 3,
+    "showall_visible_parts": 16,
+    "qty_badges": [
+      "×2 件",
+      "×3 件"
+    ]
+  },
+  "fix3_zoom": {
+    "z1": {
+      "d": 42.70062712585033,
+      "zoom": "1"
+    },
+    "z15": {
+      "d": 64.05094068877554,
+      "zoom": "1.5"
+    },
+    "z2": {
+      "d": 85.40125425170066,
+      "zoom": "2"
+    },
+    "scrollable_at_2x": {
+      "sw": 830,
+      "cw": 423,
+      "scrollable": true
+    },
+    "zoomed_hotspot_active": 1,
+    "zoomed_hotspot_path": [
+      "55,237"
+    ],
+    "mobile": {
+      "d1": 37.33560090702949,
+      "d15": 56.00340136054422,
+      "d2": 74.67120181405897,
+      "zoom_label": "2",
+      "mobile_hotspot_panel": "model",
+      "mobile_hotspot_path": [
+        "55,237"
+      ],
+      "renderer_buffer": {
+        "w": 372,
+        "h": 517
+      }
+    }
+  },
+  "fix4_race_fault": {
+    "rapid_final_active": "part_13",
+    "rapid_final_path": [
+      "55,267"
+    ],
+    "rapid_status": "已联动 齿杆（序号 13）· 全部 1 个实例",
+    "fault_status_class": "viewer-status error",
+    "fault_status_text": "复位未成功：mock fault",
+    "recover_status_class": "viewer-status ready",
+    "recover_state": {
+      "pick": 0,
+      "clip": false,
+      "vis": 16
+    }
+  },
+  "reverse_pick": {
+    "programmatic_picks": []
+  },
+  "capability": {
+    "version": "v1.0-20190618",
+    "instances_ready": null,
+    "all_paths_16": 16
+  }
+}

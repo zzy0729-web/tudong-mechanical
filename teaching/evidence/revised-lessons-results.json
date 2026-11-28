@@ -1,0 +1,111 @@
+{
+  "console_errors": [],
+  "http_errors": [],
+  "titles": {
+    "all": [
+      "课件一 · 认识零件组成",
+      "课件二 · 识别装配关系",
+      "课件三 · 空间剖切示意",
+      "课件四 · 爆炸视图与零件组成",
+      "课件五 · 明细栏与规格识读"
+    ]
+  },
+  "assembly": {
+    "visible_at_s2_highlight_gear": 16,
+    "pick_at_s2": [
+      "55,302"
+    ],
+    "visible_at_s3_highlight_stem": 16
+  },
+  "disasm": {
+    "steps": 7,
+    "quiz": 2,
+    "explode_value_after_s2": "20",
+    "visible_at_s3_highlight_screws": 16,
+    "pick_at_s3": [
+      "55,219",
+      "55,230",
+      "55,247"
+    ],
+    "visible_after_reset": 16
+  },
+  "parts": {
+    "visible_at_s2_highlight_stem": 16,
+    "visible_at_s3_highlight_gear": 16,
+    "pick_at_s3": [
+      "55,302"
+    ]
+  },
+  "dimension": {
+    "visible_at_s3_isolate_rivets": 2,
+    "visible_at_s4_showall": 16,
+    "visible_at_s5_highlight_key": 16
+  },
+  "asserts": [
+    {
+      "name": "课件四改名为爆炸视图与零件组成",
+      "pass": true
+    },
+    {
+      "name": "课件二识别装配关系在列",
+      "pass": true
+    },
+    {
+      "name": "assembly s2 高亮齿轮后全部16件仍可见(齿杆可见)",
+      "pass": true
+    },
+    {
+      "name": "assembly s2 命中齿轮55,302",
+      "pass": true
+    },
+    {
+      "name": "assembly s3 高亮阀杆后全部16件可见",
+      "pass": true
+    },
+    {
+      "name": "disasm 7步2题",
+      "pass": true
+    },
+    {
+      "name": "disasm 爆炸刻度=20",
+      "pass": true
+    },
+    {
+      "name": "disasm s3 高亮螺钉后全部16件可见",
+      "pass": true
+    },
+    {
+      "name": "disasm s3 命中3颗螺钉",
+      "pass": true
+    },
+    {
+      "name": "disasm reset后恢复16件",
+      "pass": true
+    },
+    {
+      "name": "parts s2 高亮阀杆后16件可见",
+      "pass": true
+    },
+    {
+      "name": "parts s3 高亮齿轮后16件可见(齿杆可见)",
+      "pass": true
+    },
+    {
+      "name": "parts s3 命中齿轮55,302",
+      "pass": true
+    },
+    {
+      "name": "dimension s3 单独显示铆钉=2件",
+      "pass": true
+    },
+    {
+      "name": "dimension s4 恢复全部=16件",
+      "pass": true
+    },
+    {
+      "name": "dimension s5 高亮键后16件可见",
+      "pass": true
+    }
+  ],
+  "all_pass": true
+}

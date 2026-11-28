@@ -1,0 +1,71 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://tudong-jixie.local/lesson.schema.json",
+  "title": "图懂机械 互动课件校验规格",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "caseId", "goal", "reviewStatus", "steps", "quiz", "uncertainties"],
+  "properties": {
+    "schemaVersion": {"type": "string", "const": "1.0"},
+    "caseId": {"type": "string", "const": "butterfly-zpt20"},
+    "goal": {"type": "string", "minLength": 4, "maxLength": 120},
+    "reviewStatus": {"type": "string", "enum": ["draft", "approved"]},
+    "aiGenerated": {"type": "object", "additionalProperties": false,
+      "required": ["generator", "generatedAt"],
+      "properties": {
+        "generator": {"type": "string"},
+        "generatedAt": {"type": "string"},
+        "promptRef": {"type": "string"},
+        "reviewNote": {"type": "string"}
+      }
+    },
+    "steps": {
+      "type": "array", "minItems": 1, "maxItems": 8,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "text", "sourceIds", "action"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^s[0-9]+$"},
+          "text": {"type": "string", "minLength": 4, "maxLength": 240},
+          "sourceIds": {"type": "array", "minItems": 1, "maxItems": 4,
+            "items": {"type": "string"},
+            "description": "必须全部存在于 facts.json 的 id 集合中"},
+          "action": {
+            "type": "object", "additionalProperties": false,
+            "required": ["type"],
+            "properties": {
+              "type": {"type": "string", "enum": ["highlight", "isolate", "showAll", "view", "explode", "reset"]},
+              "partId": {"type": "string", "pattern": "^part_(0[1-9]|1[0-3])$"},
+              "view": {"type": "string", "enum": ["Isometric", "top", "left", "right", "bottom", "front", "back"]},
+              "amount": {"type": "number", "minimum": 0, "maximum": 35, "description": "爆炸幅度百分比，受上限 35 约束防止越界"}
+            },
+            "allOf": [
+              {"if": {"properties": {"type": {"enum": ["highlight", "isolate"]}}, "required": ["type"]},
+               "then": {"required": ["partId"]}},
+              {"if": {"properties": {"type": {"enum": ["view"]}}, "required": ["type"]},
+               "then": {"required": ["view"]}},
+              {"if": {"properties": {"type": {"enum": ["explode"]}}, "required": ["type"]},
+               "then": {"required": ["amount"]}}
+            ]
+          }
+        }
+      }
+    },
+    "quiz": {
+      "type": "array", "minItems": 1, "maxItems": 10,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "question", "options", "answerIndex", "sourceIds", "explanation"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^q[0-9]+$"},
+          "question": {"type": "string", "minLength": 4, "maxLength": 200},
+          "options": {"type": "array", "minItems": 2, "maxItems": 6, "items": {"type": "string", "minLength": 1, "maxLength": 60}},
+          "answerIndex": {"type": "integer", "minimum": 0},
+          "sourceIds": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "explanation": {"type": "string", "minLength": 2, "maxLength": 240}
+        }
+      }
+    },
+    "uncertainties": {"type": "array", "maxItems": 10, "items": {"type": "string", "maxLength": 240}}
+  }
+}

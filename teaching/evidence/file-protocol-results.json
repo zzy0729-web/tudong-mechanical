@@ -1,0 +1,15 @@
+{
+  "url": "file:///C:/Users/Administrator/Documents/ChatGPT/%E9%87%91%E9%92%A2%E7%A7%91%E6%8A%80%E5%85%AC%E5%8F%B8/%E5%9B%BE%E6%87%82%E6%9C%BA%E6%A2%B0_%E9%A1%B9%E7%9B%AE%E6%A3%80%E6%9F%A5/teaching/index.html",
+  "errors": [],
+  "reached_ready": true,
+  "status": "第 1 步已完成 · 1 个实例",
+  "hotspots": 18,
+  "partlist": 13,
+  "steps": 3,
+  "quiz": 2,
+  "emb_available": true,
+  "protocol": "file:",
+  "file_hotspot_pick": [
+    "55,302"
+  ]
+}

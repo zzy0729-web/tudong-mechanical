@@ -1,0 +1,52 @@
+{
+  "console_errors": [],
+  "http_errors": [],
+  "lesson_options": {
+    "values": [
+      "lesson-parts.json",
+      "lesson-assembly.json",
+      "lesson-section.json",
+      "lesson-disasm.json",
+      "lesson-dimension.json"
+    ],
+    "titles": [
+      "课件一 · 认识零件组成",
+      "课件二 · 识别装配关系",
+      "课件三 · 空间剖切示意",
+      "课件四 · 拆装顺序观察",
+      "课件五 · 明细栏与规格识读"
+    ],
+    "has_two_new": true
+  },
+  "disasm": {
+    "steps": 7,
+    "quiz": 2,
+    "indicator_start": "1 / 7",
+    "indicator_end": "7 / 7",
+    "explode_value_after_s2": "0",
+    "visible_at_s3_isolate_screws": 3
+  },
+  "dimension": {
+    "steps": 7,
+    "quiz": 3,
+    "visible_at_s3_isolate_rivets": 2,
+    "uncertainties_shown": 2
+  },
+  "prepare_flow": {
+    "approve_enabled_after_validate": true,
+    "validate_pass_shown": true,
+    "preview_blocks": 10,
+    "preview_answers": 3,
+    "preview_explains": 3,
+    "downloaded_file": "lesson-custom-1795521981223.json",
+    "mask_closed": true,
+    "options_added": 1,
+    "custom_option_text": "自定义课件 · 学会读蝶阀装配图标题栏与",
+    "custom_steps": 7,
+    "custom_quiz": 3,
+    "custom_first_pick": [
+      "55,309"
+    ],
+    "custom_status": "第 1 步已完成 · 1 个实例"
+  }
+}

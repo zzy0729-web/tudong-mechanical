@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0",
+  "caseId": "butterfly-zpt20",
+  "goal": "按爆炸视图认识蝶阀的装配与拆装顺序（仅观察装配位置，非运动仿真）",
+  "reviewStatus": "draft",
+  "steps": [
+    {
+      "id": "s1",
+      "text": "先在等轴测视图下观察完整蝶阀装配体，建立整体印象，再逐步分解端部与传动部分。",
+      "sourceIds": ["drawing-title", "model-viewer-offline"],
+      "action": {"type": "view", "view": "Isometric"}
+    },
+    {
+      "id": "s2",
+      "text": "把爆炸幅度调到约 20%，观察各零件沿装配方向分离后的相对位置，理解它们如何组合在一起。",
+      "sourceIds": ["model-viewer-offline", "drawing-view-bb"],
+      "action": {"type": "explode", "amount": 20}
+    },
+    {
+      "id": "s3",
+      "text": "端部盖板由 3 件 M5 开槽盘头螺钉紧固，拆装时先松开紧固件；注意这 3 件是同一序号的多个实例。",
+      "sourceIds": ["drawing-bom-06", "model-part-06", "drawing-bom-07"],
+      "action": {"type": "isolate", "partId": "part_06"}
+    },
+    {
+      "id": "s4",
+      "text": "松开螺钉后取下 7 号盖板，露出内部的阀杆与传动端，盖板材料为 Q235 A。",
+      "sourceIds": ["drawing-bom-07", "model-part-07"],
+      "action": {"type": "highlight", "partId": "part_07"}
+    },
+    {
+      "id": "s5",
+      "text": "传动端有 1 件 M10 六角螺母用于锁紧，拆卸时需要先解除螺母约束。",
+      "sourceIds": ["drawing-bom-09", "model-part-09"],
+      "action": {"type": "highlight", "partId": "part_09"}
+    },
+    {
+      "id": "s6",
+      "text": "继续单独显示 3 号阀杆，观察这根轴类零件如何穿过并带动阀门与齿轮，体会装配的先后层次。",
+      "sourceIds": ["drawing-bom-03", "model-part-03", "drawing-bom-10"],
+      "action": {"type": "isolate", "partId": "part_03"}
+    },
+    {
+      "id": "s7",
+      "text": "观察结束后复位爆炸并恢复全部零件显示，回到完整装配状态。",
+      "sourceIds": ["model-viewer-offline"],
+      "action": {"type": "reset"}
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "端部盖板主要由哪种紧固件、共几件固定？",
+      "options": ["3 件 M5 开槽盘头螺钉", "1 件 M10 六角螺母", "2 件铆钉"],
+      "answerIndex": 0,
+      "sourceIds": ["drawing-bom-06", "drawing-bom-07"],
+      "explanation": "明细栏第 6 行螺钉共 3 件、第 7 行为盖板，盖板由这 3 件螺钉紧固。"
+    },
+    {
+      "id": "q2",
+      "question": "课件中的爆炸展开主要用于什么？",
+      "options": ["观察零件的装配位置与层次", "模拟阀门真实运转", "测量零件精确尺寸"],
+      "answerIndex": 0,
+      "sourceIds": ["model-viewer-offline"],
+      "explanation": "爆炸仅在 0–35% 幅度内展示装配位置，不是运动仿真，也不用于精确测量。"
+    }
+  ],
+  "uncertainties": [
+    "爆炸视图仅用于观察装配位置与拆装顺序，不代表真实运动仿真或精确拆装力矩。",
+    "6 号螺钉图纸标 M5×55、模型名为 M5×50，本课件不据此下尺寸结论。"
+  ]
+}

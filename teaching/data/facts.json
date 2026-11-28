@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0",
+  "caseId": "butterfly-zpt20",
+  "note": "只收录可在图纸、模型树或实测记录中核对的事实；课件 sourceIds 必须引用本清单内的 id。status=pending 表示存在未决差异，禁止讲成肯定结论。",
+  "facts": [
+    {"id": "drawing-title", "type": "drawing", "status": "checked", "text": "图纸为蝶阀（型号 ZPT20）装配图，标题栏署名合肥工业大学，全图共 1 张。", "source": "装配图标题栏"},
+    {"id": "drawing-tech-1", "type": "drawing", "status": "checked", "text": "技术要求 1：装配后各运动零件动作应轻便、灵活，不得有卡住现象。", "source": "装配图技术要求"},
+    {"id": "drawing-tech-2", "type": "drawing", "status": "checked", "text": "技术要求 2：各接头密封处不得有泄漏现象。", "source": "装配图技术要求"},
+    {"id": "drawing-view-aa", "type": "drawing", "status": "checked", "text": "图纸含 A—A 剖视图，用于表达内部装配关系；网页中的空间剖切仅为示意，未经校准不等同于 A—A 剖视。", "source": "装配图视图标注"},
+    {"id": "drawing-view-bb", "type": "drawing", "status": "checked", "text": "图纸含 B—B 视图，与主视图、A—A 剖视图共同表达零件位置与装配关系。", "source": "装配图视图标注"},
+
+    {"id": "drawing-bom-01", "type": "bom", "status": "checked", "text": "序号 1 阀体，数量 1，材料 HT200。", "source": "明细栏第 1 行"},
+    {"id": "drawing-bom-02", "type": "bom", "status": "checked", "text": "序号 2 阀门，数量 1，材料 Q235 A。", "source": "明细栏第 2 行"},
+    {"id": "drawing-bom-03", "type": "bom", "status": "checked", "text": "序号 3 阀杆，数量 1，材料 45 钢。", "source": "明细栏第 3 行"},
+    {"id": "drawing-bom-04", "type": "bom", "status": "checked", "text": "序号 4 铆钉 4×12，数量 2，材料 ML20，代号 GB/T 868—1986。", "source": "明细栏第 4 行"},
+    {"id": "drawing-bom-05", "type": "bom", "status": "checked", "text": "序号 5 垫片，数量 1，材料工业用纸。", "source": "明细栏第 5 行"},
+    {"id": "drawing-bom-06", "type": "bom", "status": "pending", "text": "序号 6 螺钉 M5×55，数量 3，材料 35，代号 GB/T 67—2008；模型名称写作 M5×50，长度规格待核对。", "source": "明细栏第 6 行 / 模型树"},
+    {"id": "drawing-bom-07", "type": "bom", "status": "checked", "text": "序号 7 盖板，数量 1，材料 Q235 A。", "source": "明细栏第 7 行"},
+    {"id": "drawing-bom-08", "type": "bom", "status": "pending", "text": "序号 8 键 4×5×13，数量 1，材料 45 钢，代号 GB/T 1099.1—2003；模型名称写作 3.0×5.0×13，规格待核对。", "source": "明细栏第 8 行 / 模型树"},
+    {"id": "drawing-bom-09", "type": "bom", "status": "checked", "text": "序号 9 螺母 M10，数量 1，材料 35，代号 GB/T 6170—2000。", "source": "明细栏第 9 行"},
+    {"id": "drawing-bom-10", "type": "bom", "status": "checked", "text": "序号 10 齿轮，数量 1，材料 45 钢，参数 m=1.5、z=16。", "source": "明细栏第 10 行"},
+    {"id": "drawing-bom-11", "type": "bom", "status": "checked", "text": "序号 11 阀盖，数量 1，材料 HT200。", "source": "明细栏第 11 行"},
+    {"id": "drawing-bom-12", "type": "bom", "status": "checked", "text": "序号 12 螺钉 M5×10，数量 1，材料 35，代号 GB/T 75—1985。", "source": "明细栏第 12 行"},
+    {"id": "drawing-bom-13", "type": "bom", "status": "checked", "text": "序号 13 齿杆，数量 1，材料 45 钢，参数 m=1.5、z=10。", "source": "明细栏第 13 行"},
+
+    {"id": "model-part-01", "type": "model", "status": "checked", "text": "模型树存在“阀体”，路径 55/309，程序高亮实测通过。", "source": "模型树 / evidence/06_highlight_body.png"},
+    {"id": "model-part-02", "type": "model", "status": "checked", "text": "模型树存在“阀门”，路径 55/261。", "source": "模型树"},
+    {"id": "model-part-03", "type": "model", "status": "checked", "text": "模型树存在“阀杆”，路径 55/237，选择事件实测通过。", "source": "模型树 / evidence/final_checks.json"},
+    {"id": "model-part-04", "type": "model", "status": "pending", "text": "模型树有两个 cone head rivets 4X12 实例（55/209、55/278），候选对应铆钉 4×12，待人工复核。", "source": "模型树"},
+    {"id": "model-part-05", "type": "model", "status": "checked", "text": "模型树存在“垫片”，路径 55/285。", "source": "模型树"},
+    {"id": "model-part-06", "type": "model", "status": "pending", "text": "模型树有三个 M5X50 开槽盘头螺钉实例（55/219、230、247），与图纸 M5×55 存在名称差异。", "source": "模型树"},
+    {"id": "model-part-07", "type": "model", "status": "checked", "text": "模型树存在“盖板”，路径 55/254。", "source": "模型树"},
+    {"id": "model-part-08", "type": "model", "status": "pending", "text": "模型树 woodruff key 3.0x5.0x13（55/326），与图纸键 4×5×13 存在名称差异。", "source": "模型树"},
+    {"id": "model-part-09", "type": "model", "status": "checked", "text": "模型树存在 GB 六角螺母 M10 实例，路径 55/197。", "source": "模型树"},
+    {"id": "model-part-10", "type": "model", "status": "checked", "text": "模型树存在“齿轮”，路径 55/302，单独显示实测通过。", "source": "模型树 / evidence/07_isolate_gear.png"},
+    {"id": "model-part-11", "type": "model", "status": "checked", "text": "模型树存在“阀盖”，路径 55/315。", "source": "模型树"},
+    {"id": "model-part-12", "type": "model", "status": "checked", "text": "模型树存在 GB 长圆柱端紧定螺钉 M5X10 实例，路径 55/295。", "source": "模型树"},
+    {"id": "model-part-13", "type": "model", "status": "checked", "text": "模型树存在“齿条”，路径 55/267，与图纸“齿杆”建立别名对应。", "source": "模型树"},
+
+    {"id": "model-viewer-offline", "type": "model", "status": "checked", "text": "三维查看器为自包含 HTML，本地打开无外部网络请求，共读取到 16 个零件实例。", "source": "evidence/final_checks.json"},
+    {"id": "model-section-demo", "type": "model", "status": "checked", "text": "查看器空间剖切可实际切开模型，但未与图纸 A—A/B—B 校准，只能作为内部结构观察的示意。", "source": "evidence/09_section_cut.png"}
+  ]
+}
